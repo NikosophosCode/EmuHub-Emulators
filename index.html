@@ -1,12 +1,484 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emulation Games</title>
-    <link rel="stylesheet" href="./src/output.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EmuHub — Emulación de Videojuegos</title>
+    <meta name="description" content="Descargas de emuladores, reseñas, tutoriales y blog con comentarios sobre emulación de videojuegos." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/output.css" />
 </head>
-<body>
-    
+<body class="font-sans antialiased text-zinc-100 bg-slate-950 selection:bg-violet-500/30">
+    <!-- Fondo decorativo -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10">
+        <div class="absolute inset-x-0 -top-40 h-72 bg-gradient-to-b from-violet-600/30 to-transparent blur-3xl"></div>
+        <div class="absolute right-0 top-0 h-64 w-64 bg-violet-700/20 blur-3xl rounded-full"></div>
+    </div>
+
+    <!-- Header / Nav -->
+    <header class="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-slate-950/60 border-b border-white/10">
+        <nav class="mx-auto max-w-7xl px-4 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-2 font-extrabold text-lg">
+                    <span class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-violet-600">E</span>
+                    <span>EmuHub</span>
+                </a>
+
+                <button id="menuToggle" class="md:hidden btn-outline" aria-expanded="false" aria-controls="mainMenu">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    Menú
+                </button>
+
+                <ul id="mainMenu" class="hidden md:flex items-center gap-1 text-sm">
+                    <li><a class="btn-outline" href="#juegos">Juegos</a></li>
+                    <li><a class="btn-outline" href="#blog">Blog</a></li>
+                    <li><a class="btn-outline" href="#descargas">Descargas</a></li>
+                    <li><a class="btn-outline" href="#resenas">Reseñas</a></li>
+                    <li><a class="btn-outline" href="#tutoriales">Tutoriales</a></li>
+                    <li><a class="btn-outline" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Menú móvil -->
+            <div id="mobileMenu" class="md:hidden hidden mt-3">
+                <div class="grid gap-2">
+                    <a class="btn-outline" href="#juegos">Juegos</a>
+                    <a class="btn-outline" href="#blog">Blog</a>
+                    <a class="btn-outline" href="#descargas">Descargas</a>
+                    <a class="btn-outline" href="#resenas">Reseñas</a>
+                    <a class="btn-outline" href="#tutoriales">Tutoriales</a>
+                    <a class="btn-outline" href="#contacto">Contacto</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="mx-auto max-w-7xl px-4 pt-10 pb-16">
+        <div class="grid items-center gap-8 md:grid-cols-2">
+            <div>
+                <p class="inline-flex items-center gap-2 text-xs font-medium text-violet-300/90 bg-violet-500/10 ring-1 ring-violet-400/30 px-3 py-1 rounded-full mb-3">
+                    <span class="h-2 w-2 rounded-full bg-violet-400"></span> Emulación moderna
+                </p>
+                <h1 class="text-4xl sm:text-5xl font-black tracking-tight">
+                    Revive tus juegos favoritos con una experiencia impecable
+                </h1>
+                <p class="mt-4 text-zinc-300">
+                    Emuladores, configuraciones, packs de shaders, tutoriales y reseñas, todo en un solo lugar, optimizado para móvil.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a class="btn" href="#descargas">
+                        Descargar emuladores
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 opacity-90" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 16l4-5h-3V4h-2v7H8l4 5zm-7 2v2h14v-2H5z"/>
+                        </svg>
+                    </a>
+                    <a class="btn-outline" href="#tutoriales">Ver tutoriales</a>
+                </div>
+
+                <div class="mt-8 flex flex-wrap gap-4 text-sm text-zinc-400">
+                    <span class="tag">Sin anuncios invasivos</span>
+                    <span class="tag">Guías paso a paso</span>
+                    <span class="tag">Comunidad activa</span>
+                </div>
+            </div>
+
+            <div class="card p-4">
+                <div class="aspect-video w-full overflow-hidden rounded-lg bg-gradient-to-br from-violet-600/40 to-fuchsia-600/30 grid place-items-center">
+                    <div class="text-center">
+                        <div class="mx-auto h-16 w-16 rounded-full bg-black/30 grid place-items-center ring-1 ring-white/20">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                        </div>
+                        <p class="mt-3 text-sm text-zinc-300">Intro: cómo empezar a emular en 3 pasos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Juegos -->
+    <section id="juegos" class="mx-auto max-w-7xl px-4 py-12">
+        <div class="mb-6 flex items-end justify-between">
+            <h2 class="text-2xl font-bold">Biblioteca de juegos</h2>
+            <div class="hidden sm:flex gap-2">
+                <button class="btn-outline">Retro</button>
+                <button class="btn-outline">Portátiles</button>
+                <button class="btn-outline">Consolas HD</button>
+            </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <!-- Tarjetas de juego -->
+            <article class="card p-4">
+                <header class="flex items-center justify-between">
+                    <h3 class="font-semibold">The Legend of Zelda</h3>
+                    <span class="tag">NES</span>
+                </header>
+                <p class="mt-2 text-sm text-zinc-300">Guía de configuración y shader CRT para la mejor experiencia.</p>
+                <div class="mt-4 flex justify-between">
+                    <a class="btn" href="#tutoriales">Configurar</a>
+                    <a class="btn-outline" href="#resenas">Reseñas</a>
+                </div>
+            </article>
+
+            <article class="card p-4">
+                <header class="flex items-center justify-between">
+                    <h3 class="font-semibold">Pokémon HeartGold</h3>
+                    <span class="tag">NDS</span>
+                </header>
+                <p class="mt-2 text-sm text-zinc-300">Cómo optimizar DeSmuME y MelonDS en Android y PC.</p>
+                <div class="mt-4 flex justify-between">
+                    <a class="btn" href="#tutoriales">Configurar</a>
+                    <a class="btn-outline" href="#resenas">Reseñas</a>
+                </div>
+            </article>
+
+            <article class="card p-4">
+                <header class="flex items-center justify-between">
+                    <h3 class="font-semibold">God of War 2</h3>
+                    <span class="tag">PS2</span>
+                </header>
+                <p class="mt-2 text-sm text-zinc-300">PCSX2: presets, upscaling y corrección de aspecto 16:9.</p>
+                <div class="mt-4 flex justify-between">
+                    <a class="btn" href="#tutoriales">Configurar</a>
+                    <a class="btn-outline" href="#resenas">Reseñas</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blog" class="mx-auto max-w-7xl px-4 py-12">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold">Blog</h2>
+            <p class="text-sm text-zinc-400">Noticias, guías y actualizaciones de la comunidad.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="card p-4">
+                <h3 class="font-semibold">Configurar RetroArch para principiantes</h3>
+                <p class="mt-2 text-sm text-zinc-300">Cores esenciales, overlays y hotkeys útiles.</p>
+                <div class="mt-4 flex items-center justify-between">
+                    <a class="btn-outline" href="#">Leer más</a>
+                    <span class="text-xs text-zinc-400"><span class="comment-count" data-post="1">0</span> comentarios</span>
+                </div>
+            </article>
+            <article class="card p-4">
+                <h3 class="font-semibold">Mejores shaders CRT en 2025</h3>
+                <p class="mt-2 text-sm text-zinc-300">Scanlines suaves y bloom realista sin perder rendimiento.</p>
+                <div class="mt-4 flex items-center justify-between">
+                    <a class="btn-outline" href="#">Leer más</a>
+                    <span class="text-xs text-zinc-400"><span class="comment-count" data-post="2">0</span> comentarios</span>
+                </div>
+            </article>
+            <article class="card p-4">
+                <h3 class="font-semibold">Guía: saves y backups automáticos</h3>
+                <p class="mt-2 text-sm text-zinc-300">Sincroniza tus partidas entre PC y móvil.</p>
+                <div class="mt-4 flex items-center justify-between">
+                    <a class="btn-outline" href="#">Leer más</a>
+                    <span class="text-xs text-zinc-400"><span class="comment-count" data-post="3">0</span> comentarios</span>
+                </div>
+            </article>
+        </div>
+
+        <!-- Comentarios -->
+        <div class="mt-10 grid gap-4 md:grid-cols-2">
+            <form id="commentForm" class="card p-4">
+                <h3 class="font-semibold">Deja tu comentario</h3>
+                <div class="mt-3 grid gap-3">
+                    <label class="grid gap-1 text-sm">
+                        <span>Nombre</span>
+                        <input class="w-full rounded-md bg-white/5 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-violet-400/50" type="text" name="name" required />
+                    </label>
+                    <label class="grid gap-1 text-sm">
+                        <span>Entrada del blog</span>
+                        <select class="w-full rounded-md bg-white/5 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-violet-400/50" name="post" required>
+                            <option value="1">RetroArch para principiantes</option>
+                            <option value="2">Mejores shaders CRT</option>
+                            <option value="3">Saves y backups automáticos</option>
+                        </select>
+                    </label>
+                    <label class="grid gap-1 text-sm">
+                        <span>Comentario</span>
+                        <textarea class="min-h-24 w-full rounded-md bg-white/5 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-violet-400/50" name="message" required></textarea>
+                    </label>
+                    <button class="btn w-full" type="submit">Publicar comentario</button>
+                </div>
+            </form>
+
+            <div class="card p-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-semibold">Comentarios recientes</h3>
+                    <button id="clearComments" class="btn-outline text-xs">Limpiar</button>
+                </div>
+                <ul id="commentList" class="mt-4 grid gap-3 text-sm"></ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Descargas -->
+    <section id="descargas" class="mx-auto max-w-7xl px-4 py-12">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold">Descargas de emuladores</h2>
+            <p class="text-sm text-zinc-400">Versiones estables y enlaces oficiales.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="card p-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-semibold">RetroArch</h3>
+                    <span class="tag">Multi</span>
+                </div>
+                <p class="mt-2 text-sm text-zinc-300">Frontend todo-en-uno con cientos de cores.</p>
+                <div class="mt-4 flex gap-2">
+                    <a class="btn" href="#" rel="noopener">Windows</a>
+                    <a class="btn-outline" href="#" rel="noopener">Android</a>
+                </div>
+            </div>
+
+            <div class="card p-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-semibold">PCSX2</h3>
+                    <span class="tag">PS2</span>
+                </div>
+                <p class="mt-2 text-sm text-zinc-300">La mejor compatibilidad para PS2 en PC.</p>
+                <div class="mt-4 flex gap-2">
+                    <a class="btn" href="#" rel="noopener">Windows</a>
+                    <a class="btn-outline" href="#" rel="noopener">Linux</a>
+                </div>
+            </div>
+
+            <div class="card p-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-semibold">Dolphin</h3>
+                    <span class="tag">GC/Wii</span>
+                </div>
+                <p class="mt-2 text-sm text-zinc-300">GameCube y Wii con upscaling y cheats.</p>
+                <div class="mt-4 flex gap-2">
+                    <a class="btn" href="#" rel="noopener">Windows</a>
+                    <a class="btn-outline" href="#" rel="noopener">macOS</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reseñas -->
+    <section id="resenas" class="mx-auto max-w-7xl px-4 py-12">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold">Reseñas</h2>
+            <p class="text-sm text-zinc-400">Valoraciones de la comunidad.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="card p-4">
+                <h3 class="font-semibold">Metroid Prime (Dolphin)</h3>
+                <p class="mt-2 text-sm text-zinc-300">Fluido a 60 FPS, texturas HD y control preciso.</p>
+                <div class="mt-3 flex items-center gap-1 text-yellow-400" aria-label="4.5 estrellas">
+                    <!-- estrellas -->
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5 opacity-40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                </div>
+            </article>
+
+            <article class="card p-4">
+                <h3 class="font-semibold">Persona 3 FES (PCSX2)</h3>
+                <p class="mt-2 text-sm text-zinc-300">Upscaling 4x y corrección de ghosting.</p>
+                <div class="mt-3 flex items-center gap-1 text-yellow-400" aria-label="4 estrellas">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5 opacity-40" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                </div>
+            </article>
+
+            <article class="card p-4">
+                <h3 class="font-semibold">Mario Kart DS (MelonDS)</h3>
+                <p class="mt-2 text-sm text-zinc-300">Online funcional y filtros de texturas.</p>
+                <div class="mt-3 flex items-center gap-1 text-yellow-400" aria-label="5 estrellas">
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 17.27L18.18 21l-1.63-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.45 4.73L5.82 21z"/></svg>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Tutoriales -->
+    <section id="tutoriales" class="mx-auto max-w-7xl px-4 py-12">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold">Tutoriales</h2>
+            <p class="text-sm text-zinc-400">Aprende desde cero con guías cortas.</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="card overflow-hidden">
+                <div class="aspect-video bg-gradient-to-br from-fuchsia-600/30 to-violet-600/30 grid place-items-center">
+                    <span class="tag">Video</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold">RetroArch: cores y hotkeys</h3>
+                    <p class="mt-2 text-sm text-zinc-300">Instalación, descarga de cores y asignación de controles.</p>
+                </div>
+            </article>
+            <article class="card overflow-hidden">
+                <div class="aspect-video bg-gradient-to-br from-violet-600/30 to-indigo-600/30 grid place-items-center">
+                    <span class="tag">Paso a paso</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold">PCSX2: 1080p y widescreen</h3>
+                    <p class="mt-2 text-sm text-zinc-300">Plugins, escalado interno y cheats WS.</p>
+                </div>
+            </article>
+            <article class="card overflow-hidden">
+                <div class="aspect-video bg-gradient-to-br from-teal-600/30 to-violet-600/30 grid place-items-center">
+                    <span class="tag">Guía</span>
+                </div>
+                <div class="p-4">
+                    <h3 class="font-semibold">Dolphin: packs de texturas</h3>
+                    <p class="mt-2 text-sm text-zinc-300">Instalación y optimización de packs HD.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="mx-auto max-w-7xl px-4 py-12">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold">Contacto</h2>
+            <p class="text-sm text-zinc-400">¿Sugerencias o dudas? Escríbenos.</p>
+        </div>
+        <form id="contactForm" class="card p-4 max-w-2xl">
+            <div class="grid gap-3">
+                <label class="grid gap-1 text-sm">
+                    <span>Nombre</span>
+                    <input class="w-full rounded-md bg-white/5 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-violet-400/50" name="name" required />
+                </label>
+                <label class="grid gap-1 text-sm">
+                    <span>Email</span>
+                    <input class="w-full rounded-md bg-white/5 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-violet-400/50" type="email" name="email" required />
+                </label>
+                <label class="grid gap-1 text-sm">
+                    <span>Asunto</span>
+                    <input class="w-full rounded-md bg-white/5 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-violet-400/50" name="subject" required />
+                </label>
+                <label class="grid gap-1 text-sm">
+                    <span>Mensaje</span>
+                    <textarea class="min-h-28 w-full rounded-md bg-white/5 px-3 py-2 outline-none ring-1 ring-white/10 focus:ring-violet-400/50" name="message" required></textarea>
+                </label>
+                <button class="btn w-full sm:w-auto" type="submit">Enviar</button>
+                <p id="contactStatus" class="hidden text-sm text-emerald-400">Mensaje enviado. Gracias por contactarnos.</p>
+            </div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10">
+        <div class="mx-auto max-w-7xl px-4 py-8 text-sm text-zinc-400">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p>&copy; <span id="year"></span> EmuHub. Todos los derechos reservados.</p>
+                <div class="flex flex-wrap gap-2">
+                    <a class="btn-outline" href="#blog">Blog</a>
+                    <a class="btn-outline" href="#contacto">Contacto</a>
+                    <a class="btn-outline" href="#descargas">Descargas</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactividad mínima -->
+    <script>
+        // Año dinámico
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Menú móvil
+        const toggleBtn = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mainMenu = document.getElementById('mainMenu');
+        toggleBtn?.addEventListener('click', () => {
+            const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+            toggleBtn.setAttribute('aria-expanded', String(!expanded));
+            mobileMenu.classList.toggle('hidden');
+            // espejo del estado del menú principal accesible
+            mainMenu?.classList.add('hidden');
+        });
+
+        // Comentarios (localStorage)
+        const COMMENTS_KEY = 'emu_comments_v1';
+        const commentForm = document.getElementById('commentForm');
+        const commentList = document.getElementById('commentList');
+        const clearBtn = document.getElementById('clearComments');
+
+        function loadComments() {
+            try { return JSON.parse(localStorage.getItem(COMMENTS_KEY) || '[]'); }
+            catch { return []; }
+        }
+        function saveComments(data) {
+            localStorage.setItem(COMMENTS_KEY, JSON.stringify(data));
+            renderComments();
+            updateCounts();
+        }
+        function renderComments() {
+            const items = loadComments();
+            commentList.innerHTML = items.length
+                ? items.map(i => `
+                    <li class="rounded-lg border border-white/10 bg-white/5 p-3">
+                        <div class="flex items-center justify-between">
+                            <strong class="text-sm">${i.name}</strong>
+                            <span class="text-xs text-zinc-400">${new Date(i.ts).toLocaleString()}</span>
+                        </div>
+                        <p class="mt-1">${i.message}</p>
+                        <span class="mt-2 inline-block text-[10px] text-zinc-400">Post #${i.post}</span>
+                    </li>
+                `).join('')
+                : '<li class="text-sm text-zinc-400">Aún no hay comentarios.</li>';
+        }
+        function updateCounts() {
+            const counts = {1:0,2:0,3:0};
+            for (const c of loadComments()) counts[c.post] = (counts[c.post] || 0) + 1;
+            document.querySelectorAll('.comment-count').forEach(el => {
+                const post = Number(el.getAttribute('data-post'));
+                el.textContent = counts[post] || 0;
+            });
+        }
+        commentForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const form = new FormData(commentForm);
+            const name = String(form.get('name') || '').trim();
+            const post = Number(form.get('post'));
+            const message = String(form.get('message') || '').trim();
+            if (!name || !message || !post) return;
+            const next = loadComments();
+            next.unshift({ id: crypto.randomUUID(), name, post, message, ts: Date.now() });
+            saveComments(next);
+            commentForm.reset();
+        });
+        clearBtn?.addEventListener('click', () => {
+            localStorage.removeItem(COMMENTS_KEY);
+            renderComments();
+            updateCounts();
+        });
+        renderComments();
+        updateCounts();
+
+        // Contacto (simulado)
+        const contactForm = document.getElementById('contactForm');
+        const contactStatus = document.getElementById('contactStatus');
+        contactForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactStatus.classList.remove('hidden');
+            setTimeout(() => contactStatus.classList.add('hidden'), 4000);
+            contactForm.reset();
+        });
+    </script>
 </body>
 </html>

@@ -1,5 +1,29 @@
 @import "tailwindcss";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Base/global */
+:root { color-scheme: light dark; }
+html { scroll-behavior: smooth; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; }
+
+/* Componentes utilitarios para mantener el HTML limpio */
+@layer components {
+	.btn {
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium text-white
+					 bg-violet-600 hover:bg-violet-500 active:bg-violet-700
+					 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70
+					 transition-colors disabled:opacity-50 disabled:pointer-events-none;
+	}
+	.btn-outline {
+		@apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium
+					 border border-white/15 text-zinc-100 hover:bg-white/5
+					 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70;
+	}
+	.card {
+		@apply rounded-xl border border-white/10 bg-zinc-900/60 backdrop-blur-sm
+					 shadow-lg shadow-black/20 hover:shadow-black/30 transition-shadow;
+	}
+	.tag {
+		@apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium
+					 bg-white/5 border border-white/10 text-zinc-200;
+	}
+}
